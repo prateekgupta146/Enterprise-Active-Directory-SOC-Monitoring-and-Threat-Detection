@@ -1,0 +1,8 @@
+index=* EventCode IN (4722, 4724, 4725, 4726, 4738)
+| stats count as account_changes
+        values(EventCode) as event_types
+        values(TargetUserName) as affected_accounts
+        values(SubjectUserName) as initiated_by
+        values(Computer) as domain_controllers
+        by SubjectUserName
+| sort - account_changes
