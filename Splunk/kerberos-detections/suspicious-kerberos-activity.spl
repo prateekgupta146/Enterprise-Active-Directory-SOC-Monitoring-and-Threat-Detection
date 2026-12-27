@@ -1,0 +1,12 @@
+index=* EventCode IN (4768, 4769, 4771)
+| eval kerberos_event=case(
+    EventCode=4768, "TGT Request",
+    EventCode=4769, "Service Ticket Request",
+    EventCode=4771, "Pre-Authentication Failure"
+)
+| stats count as event_count
+        values(kerberos_event) as event_types
+        values(ServiceName) as requested_services
+        values(IpAddress) as source_addresses
+        by TargetUserName Computer
+| sort - event_count
