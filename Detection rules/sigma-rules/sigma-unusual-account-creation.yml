@@ -1,0 +1,25 @@
+title: Windows User Account Creation
+id: 6a31f920-0b57-4e1b-9d1a-4f3f1a2b0005
+status: experimental
+description: >
+  Identifies Windows user account creation events for investigation
+  of unexpected or unauthorized account creation.
+references:
+  - https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/event-4720
+author: SOC Detection Engineering Lab
+date: 2026/12/27
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    EventID: 4720
+  condition: selection
+falsepositives:
+  - Approved employee onboarding
+  - Authorized service account creation
+  - IT administration activities
+level: medium
+tags:
+  - attack.persistence
+  - attack.t1136.001
