@@ -1,0 +1,7 @@
+index=* EventCode=4771
+| stats count as preauthentication_failures
+        dc(TargetUserName) as unique_accounts
+        values(TargetUserName) as affected_accounts
+        values(IpAddress) as source_addresses
+        by Computer
+| sort - preauthentication_failures
