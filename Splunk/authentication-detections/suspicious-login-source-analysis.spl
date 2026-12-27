@@ -1,0 +1,8 @@
+index=* EventCode=4625
+| stats count as failed_attempts
+        dc(Computer) as targeted_systems
+        values(Computer) as destination_hosts
+        values(TargetUserName) as targeted_accounts
+        by IpAddress
+| where targeted_systems >= 3
+| sort - targeted_systems
