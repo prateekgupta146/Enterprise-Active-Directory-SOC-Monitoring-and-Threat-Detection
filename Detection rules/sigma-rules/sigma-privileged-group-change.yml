@@ -1,0 +1,25 @@
+title: Active Directory Privileged Group Membership Addition
+id: 6a31f920-0b57-4e1b-9d1a-4f3f1a2b0003
+status: experimental
+description: >
+  Detects successful addition of a member to a Windows security-enabled
+  global group. Investigate changes involving privileged groups.
+references:
+  - https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/event-4728
+author: SOC Detection Engineering Lab
+date: 2026/12/27
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    EventID: 4728
+  condition: selection
+falsepositives:
+  - Approved administrator changes
+  - Authorized identity lifecycle operations
+  - Group membership maintenance
+level: medium
+tags:
+  - attack.persistence
+  - attack.t1098
