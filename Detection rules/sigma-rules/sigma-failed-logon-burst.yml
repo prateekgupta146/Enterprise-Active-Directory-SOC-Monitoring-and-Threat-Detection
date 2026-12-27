@@ -1,0 +1,25 @@
+title: Active Directory Failed Logon Activity
+id: 6a31f920-0b57-4e1b-9d1a-4f3f1a2b0001
+status: experimental
+description: >
+  Identifies failed Windows logon events that may warrant investigation
+  for password guessing or unusual authentication activity.
+references:
+  - https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/event-4625
+author: SOC Detection Engineering Lab
+date: 2026/12/27
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    EventID: 4625
+  condition: selection
+falsepositives:
+  - Users entering incorrect passwords
+  - Applications using outdated credentials
+  - Misconfigured services
+level: low
+tags:
+  - attack.credential_access
+  - attack.t1110
