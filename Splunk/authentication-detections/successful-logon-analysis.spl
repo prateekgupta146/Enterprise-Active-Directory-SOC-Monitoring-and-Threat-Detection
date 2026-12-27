@@ -1,0 +1,7 @@
+index=* EventCode=4624
+| stats count as successful_logons
+        dc(TargetUserName) as unique_accounts
+        values(TargetUserName) as accounts
+        values(Logon_Type) as logon_types
+        by Computer
+| sort - successful_logons
