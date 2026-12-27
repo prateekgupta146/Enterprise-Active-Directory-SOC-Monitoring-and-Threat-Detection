@@ -1,0 +1,6 @@
+index=* EventCode=4769
+| stats count as ticket_requests
+        values(ServiceName) as requested_services
+        values(TicketEncryptionType) as encryption_types
+        by TargetUserName
+| sort - ticket_requests
