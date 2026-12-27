@@ -1,0 +1,8 @@
+index=* EventCode IN (4728, 4732, 4756)
+| stats count as membership_changes
+        values(SubjectUserName) as change_initiators
+        values(MemberName) as affected_members
+        values(TargetUserName) as target_groups
+        values(Computer) as domain_controllers
+        by EventCode
+| sort - membership_changes
