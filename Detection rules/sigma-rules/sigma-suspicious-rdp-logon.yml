@@ -1,0 +1,26 @@
+title: Windows Remote Interactive Logon
+id: 6a31f920-0b57-4e1b-9d1a-4f3f1a2b0002
+status: experimental
+description: >
+  Identifies successful RemoteInteractive logons that may require
+  review when they originate from unexpected systems or accounts.
+references:
+  - https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/event-4624
+author: SOC Detection Engineering Lab
+date: 2026/12/27
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    EventID: 4624
+    LogonType: 10
+  condition: selection
+falsepositives:
+  - Approved remote administration
+  - IT support sessions
+  - Authorized remote workforce activity
+level: low
+tags:
+  - attack.lateral_movement
+  - attack.t1021.001
