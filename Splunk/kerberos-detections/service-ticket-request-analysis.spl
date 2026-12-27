@@ -1,0 +1,7 @@
+index=* EventCode=4769
+| stats count as ticket_requests
+        dc(ServiceName) as unique_services
+        values(ServiceName) as requested_services
+        values(IpAddress) as source_addresses
+        by TargetUserName
+| sort - ticket_requests
