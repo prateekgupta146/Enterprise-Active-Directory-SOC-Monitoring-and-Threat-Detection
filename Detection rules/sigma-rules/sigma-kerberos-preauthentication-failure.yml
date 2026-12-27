@@ -1,0 +1,25 @@
+title: Kerberos Pre-Authentication Failure
+id: 6a31f920-0b57-4e1b-9d1a-4f3f1a2b0004
+status: experimental
+description: >
+  Identifies Kerberos pre-authentication failure events on Windows
+  Domain Controllers for further authentication investigation.
+references:
+  - https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/event-4771
+author: SOC Detection Engineering Lab
+date: 2026/12/27
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    EventID: 4771
+  condition: selection
+falsepositives:
+  - Incorrect user passwords
+  - Expired or outdated stored credentials
+  - Application authentication configuration issues
+level: low
+tags:
+  - attack.credential_access
+  - attack.t1110
