@@ -1,0 +1,6 @@
+index=* EventCode=4672
+| stats count as privileged_logon_events
+        values(SubjectUserName) as accounts
+        values(Computer) as affected_hosts
+        by SubjectUserName
+| sort - privileged_logon_events
